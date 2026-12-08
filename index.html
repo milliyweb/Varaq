@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varaq</title>
+    <meta name="description" content="Varaq onlayn kitob do'koni: o'zbek milliy adabiyoti, klassika, zamonaviy romanlar, she'riyat, tarix va bolalar kitoblari.">
+    <meta name="theme-color" content="#f3f8ff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Varaq">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:title" content="Varaq - Onlayn Kitob Do'koni">
+    <meta property="og:description" content="Har bir varaqda bir olam. Milliy adabiyot, sara asarlar va qulay buyurtma tizimi.">
+    <meta property="og:url" content="https://github.com/milliyweb/Varaq.git/">
+    <meta property="og:image" content="https://github.com/milliyweb/Varaq.git/imgs/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Varaq onlayn kitob do'koni muqovasi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Varaq - Onlayn Kitob Do'koni">
+    <meta name="twitter:description" content="Har bir varaqda bir olam. Milliy adabiyot, sara asarlar va qulay buyurtma tizimi.">
+    <meta name="twitter:image" content="https://github.com/milliyweb/Varaq.git/imgs/og-image.png">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap&subset=latin-ext" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imgs/icon.png">
+</head>
+<body class="locked">
+<div class="progress"><span id="progressFill"></span></div>
+
+<div id="loader">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="loader-box">
+    <div class="loader-brand"><i class="fa-solid fa-book-open"></i><span>Varaq</span></div>
+    <div class="percent"></div>
+    <div class="track">
+      <div class="track-line"><span id="barFill"></span></div>
+      18 ta <i class="foot" style="--k: 1"></i> dan <i class="foot" style="--k: 18"></i> gacha
+      <span class="ball-x ghost" style="--g: 3"><span class="ball-y"><span class="ball-body"></span></span></span>
+      <span class="ball-x ghost" style="--g: 2"><span class="ball-y"><span class="ball-body"></span></span></span>
+      <span class="ball-x ghost" style="--g: 1"><span class="ball-y"><span class="ball-body"></span></span></span>
+      <span class="ball-x"><span class="ball-shadow"></span><span class="ball-y"><span class="ball-body"></span></span></span>
+    </div>
+    <div class="loading-text"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda...</div>
+  </div>
+  <button class="skip" onclick="finishLoading()">O'tkazib yuborish <i class="fa-solid fa-forward"></i></button>
+  <div class="atlas loader-atlas"></div>
+</div>
+
+<header id="header">
+  <a href="#hero" class="logo"><i class="fa-solid fa-book-open"></i><span>Varaq</span></a>
+  <nav id="nav">
+    <a href="#kitoblar" onclick="toggleMenu('nav')">Kitoblar</a>
+    <a href="#nashrlar" onclick="toggleMenu('nav')">Nashrlar</a>
+    <a href="#adiblar" onclick="toggleMenu('nav')">Adiblar</a>
+    <a href="#jarayon" onclick="toggleMenu('nav')">Jarayon</a>
+    <a href="#fikrlar" onclick="toggleMenu('nav')">Fikrlar</a>
+    <a href="#aloqa" onclick="toggleMenu('nav')">Aloqa</a>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="cart-btn" onclick="toggleMenu('cart')" aria-label="Savat">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span id="cartCount">0</span>
+    </button>
+    <button type="button" class="burger-btn" onclick="toggleMenu('nav')" aria-label="Menyu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>Milliy kutubxona</span>
+          <span class="bodom"></span>
+        </div>
+        <h1>Har bir <span class="outline">varaqda</span> bir <span class="grad">olam</span></h1>
+        <p class="hero-desc">O'zbek milliy adabiyoti, mumtoz meros, tarixiy solnomalar va zamonaviy sara asarlar jamlangan onlayn kitob do'koni.</p>
+        <div class="hero-actions">
+          <a href="#kitoblar" class="btn-primary">Kitoblarni ko'rish</a>
+          <a href="#nashrlar" class="btn-secondary">Nashr turlari</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>5 000+ kitob</strong>
+            <span>Tanlangan katalog</span>
+          </div>
+          <div class="stat-item">
+            <strong>120+ muallif</strong>
+            <span>Klassika va zamonaviy</span>
+          </div>
+          <div class="stat-item">
+            <strong>24 soatda yetkazish</strong>
+            <span>Tezkor kuryerlik</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="sticker sticker-top"><i class="fa-solid fa-book"></i><span>Yangi nashr</span></span>
+        <span class="sticker sticker-mid"><i class="fa-solid fa-star"></i><span>4.9 reyting</span></span>
+        <span class="sticker sticker-bot"><i class="fa-solid fa-truck-fast"></i><span>Bepul yetkazish</span></span>
+        <div class="peshtoq-frame hero-peshtoq">
+          <div class="hero-img-wrap">
+            <img src="imgs/hero.jpg" alt="rasm" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="atlas hero-atlas"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="atlas marquee-atlas"></div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Alisher Navoiy</span><i class="bodom"></i>
+        <span>Abdulla Qodiriy</span><i class="bodom"></i>
+        <span>Cho'lpon</span><i class="bodom"></i>
+        <span>Bobur</span><i class="bodom"></i>
+        <span>Oybek</span><i class="bodom"></i>
+        <span>O'tkir Hoshimov</span><i class="bodom"></i>
+        <span>Muhammad Yusuf</span><i class="bodom"></i>
+        <span>G'afur G'ulom</span><i class="bodom"></i>
+      </div>
+      <div class="marquee-group">
+        <span>Alisher Navoiy</span><i class="bodom"></i>
+        <span>Abdulla Qodiriy</span><i class="bodom"></i>
+        <span>Cho'lpon</span><i class="bodom"></i>
+        <span>Bobur</span><i class="bodom"></i>
+        <span>Oybek</span><i class="bodom"></i>
+        <span>O'tkir Hoshimov</span><i class="bodom"></i>
+        <span>Muhammad Yusuf</span><i class="bodom"></i>
+        <span>G'afur G'ulom</span><i class="bodom"></i>
+      </div>
+    </div>
+  </div>
+  <div class="atlas marquee-atlas"></div>
+
+  <section id="kitoblar" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>01 / Kitoblar</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Sara <span class="grad">kitoblar</span> <span class="outline">katalogi</span></h2>
+        <p>Roman, she'riyat, tarix va bolalar adabiyoti bo'limlaridan eng sara asarlarni tanlang.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn" onclick="filterBook('all')">Hammasi</button>
+        <button type="button" class="filter-btn" onclick="filterBook('roman')">Roman</button>
+        <button type="button" class="filter-btn" onclick="filterBook('sheriyat')">She'riyat</button>
+        <button type="button" class="filter-btn" onclick="filterBook('tarix')">Tarix</button>
+        <button type="button" class="filter-btn" onclick="filterBook('bolalar')">Bolalar</button>
+      </div>
+
+      <div class="books-grid">
+        <article class="book-card" data-type="roman">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-book"></i> Roman</span>
+          </div>
+          <h3 class="book-title">O'tkan kunlar</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Abdulla Qodiriy</p>
+          <p class="book-price">68 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-1" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="O'tkan kunlar" data-price="68000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="sheriyat">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-feather-pointed"></i> She'riyat</span>
+          </div>
+          <h3 class="book-title">Xamsa</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Alisher Navoiy</p>
+          <p class="book-price">120 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-2" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Xamsa" data-price="120000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="roman">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-book"></i> Roman</span>
+          </div>
+          <h3 class="book-title">Kecha va kunduz</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Cho'lpon</p>
+          <p class="book-price">59 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-3" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Kecha va kunduz" data-price="59000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="bolalar">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-child-reaching"></i> Bolalar</span>
+          </div>
+          <h3 class="book-title">Sariq devni minib</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Xudoyberdi To'xtaboyev</p>
+          <p class="book-price">55 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-4" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Sariq devni minib" data-price="55000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="roman">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-book"></i> Roman</span>
+          </div>
+          <h3 class="book-title">Dunyoning ishlari</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> O'tkir Hoshimov</p>
+          <p class="book-price">70 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-5" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Dunyoning ishlari" data-price="70000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="tarix">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-landmark"></i> Tarix</span>
+          </div>
+          <h3 class="book-title">Boburnoma</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Zahiriddin Muhammad Bobur</p>
+          <p class="book-price">98 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-6" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Boburnoma" data-price="98000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="tarix">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-landmark"></i> Tarix</span>
+          </div>
+          <h3 class="book-title">Temur tuzuklari</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Amir Temur</p>
+          <p class="book-price">85 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-7" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Temur tuzuklari" data-price="85000">Savatga qo'shish</button>
+          </div>
+        </article>
+
+        <article class="book-card" data-type="sheriyat">
+          <div class="book-cover-wrap">
+            <img src="imgs/kitob08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            <span class="book-cat"><i class="fa-solid fa-feather-pointed"></i> She'riyat</span>
+          </div>
+          <h3 class="book-title">Tanlangan she'rlar</h3>
+          <p class="book-author"><i class="fa-solid fa-pen-nib"></i> Muhammad Yusuf</p>
+          <p class="book-price">58 000 so'm</p>
+          <div class="book-actions">
+            <a href="#oyna-8" class="btn-outline">Batafsil</a>
+            <button type="button" class="btn-card" onclick="addBook(this)" data-name="Tanlangan she'rlar" data-price="58000">Savatga qo'shish</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nashrlar" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>02 / Nashrlar</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Nashr <span class="grad">turlari</span> <span class="outline">taqqoslash</span></h2>
+        <p>O'qish odatlaringiz va sovg'a ehtiyojingizga mos nashr formatini solishtiring.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editions-table">
+          <thead>
+            <tr>
+              <th>Imkoniyat</th>
+              <th>Oddiy nashr</th>
+              <th class="featured-col">Qattiq muqova</th>
+              <th>Sovg'a nashri</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Oq ofset qog'oz</td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+              <td class="featured-col"><i class="fa-solid fa-check status-yes"></i></td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Qattiq muqova</td>
+              <td><i class="fa-solid fa-xmark status-no"></i></td>
+              <td class="featured-col"><i class="fa-solid fa-check status-yes"></i></td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Naqshli muqova</td>
+              <td><i class="fa-solid fa-xmark status-no"></i></td>
+              <td class="featured-col"><i class="fa-solid fa-xmark status-no"></i></td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Sovg'a qutisi</td>
+              <td><i class="fa-solid fa-xmark status-no"></i></td>
+              <td class="featured-col"><i class="fa-solid fa-xmark status-no"></i></td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Xatcho'p hadya</td>
+              <td><i class="fa-solid fa-xmark status-no"></i></td>
+              <td class="featured-col"><i class="fa-solid fa-check status-yes"></i></td>
+              <td><i class="fa-solid fa-check status-yes"></i></td>
+            </tr>
+            <tr class="price-row">
+              <td>Qo'shimcha narx</td>
+              <td>0 so'm</td>
+              <td class="featured-col">25 000 so'm</td>
+              <td>60 000 so'm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="adiblar" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>03 / Adiblar</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Ustoz <span class="grad">adiblar</span> <span class="outline">merosi</span></h2>
+        <p>Milliy tafakkur va so'z san'atini yuksaltirgan buyuk siymolar.</p>
+      </div>
+
+<div class="authors-grid">
+        <article class="author-card">
+          <div class="peshtoq-frame author-peshtoq">
+            <div class="author-img-wrap">
+              <img src="imgs/adib01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+          </div>
+          <h3>Alisher Navoiy</h3>
+          <p class="author-era">XV asr</p>
+          <p class="author-work"><span class="bodom"></span><span>"Xamsa"</span></p>
+        </article>
+
+        <article class="author-card">
+          <div class="peshtoq-frame author-peshtoq">
+            <div class="author-img-wrap">
+              <img src="imgs/adib02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+          </div>
+          <h3>Abdulla Qodiriy</h3>
+          <p class="author-era">1894-1938</p>
+          <p class="author-work"><span class="bodom"></span><span>"O'tkan kunlar"</span></p>
+        </article>
+
+        <article class="author-card">
+          <div class="peshtoq-frame author-peshtoq">
+            <div class="author-img-wrap">
+              <img src="imgs/adib03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+          </div>
+          <h3>Cho'lpon</h3>
+          <p class="author-era">1898-1938</p>
+          <p class="author-work"><span class="bodom"></span><span>"Kecha va kunduz"</span></p>
+        </article>
+
+        <article class="author-card">
+          <div class="peshtoq-frame author-peshtoq">
+            <div class="author-img-wrap">
+              <img src="imgs/adib04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+          </div>
+          <h3>O'tkir Hoshimov</h3>
+          <p class="author-era">1941-2013</p>
+          <p class="author-work"><span class="bodom"></span><span>"Dunyoning ishlari"</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="afzalliklar" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>04 / Afzalliklar</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Bizning <span class="grad">afzalliklar</span> <span class="outline">ustunlik</span></h2>
+        <p>Har bir kitobxon uchun qulay tanlov, ishonchli sifat va e'tiborli xizmat.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-a">
+          <div class="bento-a-top">
+            <h3>Milliy adabiyot bir joyda</h3>
+            <p>Mumtoz dostonlar, tarixiy manbalar, zamonaviy nasr va bolalar kutubxonasi bitta makonda jamlangan.</p>
+            <div class="bento-chips">
+              <span>Klassika</span>
+              <span>Zamonaviy</span>
+              <span>Bolalar</span>
+            </div>
+          </div>
+          <div class="bento-big-num">5000</div>
+        </div>
+
+        <div class="bento-card bento-b">
+          <div class="bento-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Tezkor yetkazish</h3>
+          <p>Buyurtmalar hududlar bo'ylab qisqa muddatda manzilga yetkaziladi.</p>
+        </div>
+
+        <div class="bento-card bento-c">
+          <div class="bento-icon"><i class="fa-solid fa-gift"></i></div>
+          <h3>Sovg'a qadoqlash</h3>
+          <p>Yaqinlaringiz uchun chiroyli bezatilgan bayramona qadoq tayyorlanadi.</p>
+        </div>
+
+        <div class="bento-card bento-d">
+          <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Sifat kafolati</h3>
+          <p>Mustahkam muqova, tiniq bosma va asl nashr kafolati taqdim etiladi.</p>
+        </div>
+
+        <div class="bento-card bento-e">
+          <div class="bento-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <h3>Qaytarish</h3>
+          <p>Nuqson aniqlansa, kitobni belgilangan tartibda almashtirish mumkin.</p>
+        </div>
+
+        <div class="bento-card bento-f">
+          <div class="f-stat">
+            <strong>5 000+ kitob</strong>
+            <span>Doimiy yangilanadigan fond</span>
+          </div>
+          <div class="f-stat">
+            <strong>120+ muallif</strong>
+            <span>Milliy va jahon adabiyoti</span>
+          </div>
+          <div class="f-stat">
+            <strong>4.9 o'rtacha reyting</strong>
+            <span>Kitobxonlar ishonchi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jarayon" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>05 / Jarayon</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Buyurtma <span class="grad">topshirish</span> <span class="outline">tartibi</span></h2>
+        <p>Kitob tanlashdan tortib qo'lingizga yetib borguncha barcha bosqichlar nazoratda.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-row left">
+          <div class="process-card">
+            <span class="step-num">01</span>
+            <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div>
+              <h3>Buyurtma qabul qilindi</h3>
+              <p>Tanlangan kitoblar savatga olinadi va buyurtma rasmiylashtiriladi.</p>
+            </div>
+          </div>
+          <div class="connector conn-right"></div>
+        </div>
+
+        <div class="process-row right">
+          <div class="connector conn-left"></div>
+          <div class="process-card">
+            <span class="step-num">02</span>
+            <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+            <div>
+              <h3>Buyurtma tayyorlanmoqda</h3>
+              <p>Kitoblar tekshirilib, himoya qobig'i yoki sovg'a qutisiga joylanadi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="process-row left">
+          <div class="process-card">
+            <span class="step-num">03</span>
+            <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+            <div>
+              <h3>Kuryerga topshirildi</h3>
+              <p>Jo'natma yetkazib berish xizmatiga ro'yxatdan o'tkazib topshiriladi.</p>
+            </div>
+          </div>
+          <div class="connector conn-right"></div>
+        </div>
+
+        <div class="process-row right">
+          <div class="connector conn-left"></div>
+          <div class="process-card">
+            <span class="step-num">04</span>
+            <div class="step-icon"><i class="fa-solid fa-truck"></i></div>
+            <div>
+              <h3>Manzilga yetkazilmoqda</h3>
+              <p>Kuryer belgilangan yo'nalish bo'yicha manzilingiz tomon yo'l oladi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="process-row left">
+          <div class="process-card">
+            <span class="step-num">05</span>
+            <div class="step-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+            <div>
+              <h3>Buyurtma topshirildi</h3>
+              <p>Kitoblar sizga sog'-salomat yetkaziladi va mutolaa boshlanadi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fikrlar" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>06 / Fikrlar</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Kitobxonlar <span class="grad">fikrlari</span> <span class="outline">taassurot</span></h2>
+        <p>Varaq orqali kitob xarid qilgan o'quvchilarning samimiy mulohazalari.</p>
+      </div>
+    </div>
+
+    <div class="reviews-viewport">
+      <div class="reviews-tracker">
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Aziza Karimova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"O'tkan kunlar"ning qattiq muqovali nashri juda sifatli bosilgan. Sahifalari o'qishga qulay va tez yetkazildi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Jasurbek Rustamov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Boburnoma" va "Temur tuzuklari"ni bitta joydan topish juda qulay bo'ldi. Kitoblar asl holatda keldi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Madina Tursunova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>Farzandimga "Sariq devni minib" kitobini oldim. Sovg'a qadoqlash xizmati ham juda chiroyli chiqdi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Sardorbek Alimov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Dunyoning ishlari"ni qayta o'qish uchun buyurtma berdim. Xizmat madaniyati yuqori darajada.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Aziza Karimova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"O'tkan kunlar"ning qattiq muqovali nashri juda sifatli bosilgan. Sahifalari o'qishga qulay va tez yetkazildi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Jasurbek Rustamov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Boburnoma" va "Temur tuzuklari"ni bitta joydan topish juda qulay bo'ldi. Kitoblar asl holatda keldi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Madina Tursunova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>Farzandimga "Sariq devni minib" kitobini oldim. Sovg'a qadoqlash xizmati ham juda chiroyli chiqdi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Sardorbek Alimov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Dunyoning ishlari"ni qayta o'qish uchun buyurtma berdim. Xizmat madaniyati yuqori darajada.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Aziza Karimova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"O'tkan kunlar"ning qattiq muqovali nashri juda sifatli bosilgan. Sahifalari o'qishga qulay va tez yetkazildi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Jasurbek Rustamov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Boburnoma" va "Temur tuzuklari"ni bitta joydan topish juda qulay bo'ldi. Kitoblar asl holatda keldi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Madina Tursunova</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>Farzandimga "Sariq devni minib" kitobini oldim. Sovg'a qadoqlash xizmati ham juda chiroyli chiqdi.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+            <div>
+              <h3>Sardorbek Alimov</h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p>"Dunyoning ishlari"ni qayta o'qish uchun buyurtma berdim. Xizmat madaniyati yuqori darajada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="aloqa" class="section contact-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="atlas section-atlas"></div>
+        <div class="pill-badge">
+          <span class="bodom"></span>
+          <span>07 / Aloqa</span>
+          <span class="bodom"></span>
+        </div>
+        <h2>Bog'lanish va <span class="grad">ko'p</span> <span class="outline">savollar</span></h2>
+        <p>Kitob buyurtmasi, so'rov yuborish yoki javob topish uchun quyidagi bo'limlardan foydalaning.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-col">
+          <div class="contact-cards">
+            <div class="contact-card">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Telefon</strong>
+                <span>+998 90 123 45 67</span>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Elektron pochta</strong>
+                <span>aloqa@varaq-kitob.uz</span>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Manzil</strong>
+                <a href="https://www.google.com/maps/search/?api=1&query=Namangan+shahar+Boburshoh+ko'chasi+42" target="_blank" rel="noopener">Namangan shahar, Boburshoh ko'chasi, 42-uy</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Ish vaqti</strong>
+                <span>Dushanba - Shanba, 09:00 - 20:00</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="request-form" onsubmit="showMessage('So\'rovingiz qabul qilindi', 'success'); this.reset(); return false;">
+            <h3>Kitob so'rovi</h3>
+            <label for="reqName">Ismingiz</label>
+            <input id="reqName" type="text" required placeholder="Ismingizni kiriting">
+
+            <label for="reqPhone">Telefon raqam</label>
+            <input id="reqPhone" type="tel" required placeholder="+998 90 000 00 00">
+
+            <label for="reqBook">Kitob nomi</label>
+            <input id="reqBook" type="text" required placeholder="Qidirayotgan kitob nomi">
+
+            <label for="reqNote">Izoh</label>
+            <textarea id="reqNote" rows="3" placeholder="Nashr turi yoki qo'shimcha ma'lumot"></textarea>
+
+            <button type="submit" class="btn-submit">So'rov yuborish</button>
+          </form>
+        </div>
+
+        <div class="faq-col">
+          <details name="faq">
+            <summary><span>Yetkazib berish qancha vaqt oladi?</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <p>Shahar ichida odatda 24 soat ichida, viloyatlarga esa 1 dan 3 ish kunigacha yetkazib beriladi.</p>
+          </details>
+
+          <details name="faq">
+            <summary><span>Kitobni qaytarish yoki almashtirish mumkinmi?</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <p>Agar kitobda bosma yoki muqova nuqsoni bo'lsa, 7 kun ichida yangisiga almashtirib beriladi.</p>
+          </details>
+
+          <details name="faq">
+            <summary><span>Sovg'a qadoqlash xizmati bormi?</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <p>Ha, sovg'a nashri yoki maxsus buyurtma orqali bayramona qadoqlangan kitob yuborish mumkin.</p>
+          </details>
+
+          <details name="faq">
+            <summary><span>Kitob omborda borligini qanday bilaman?</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <p>Katalogda ko'rsatilgan barcha kitoblar mavjud, buyurtma berilgach operator tasdiqlash uchun bog'lanadi.</p>
+          </details>
+
+          <details name="faq">
+            <summary><span>Ommaviy buyurtmaga chegirma bormi?</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <p>Kutubxonalar, o'quv markazlari va ko'p miqdordagi buyurtmalar uchun alohida shartlar ko'rib chiqiladi.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="oyna-1" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>O'tkan kunlar</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Abdulla Qodiriy</p>
+        <p class="modal-price">68 000 so'm</p>
+        <p class="modal-desc">O'zbek romanchiligining ilk va eng yetuk namunasida Otabek hamda Kumushbibi taqdiri orqali XIX asr ijtimoiy hayoti yoritiladi.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 320 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2024-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="O'tkan kunlar" data-price="68000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-2" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Xamsa</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Alisher Navoiy</p>
+        <p class="modal-price">120 000 so'm</p>
+        <p class="modal-desc">Besh ulug' dostonni jamlagan mumtoz majmua adolat, vafo, donolik va insonparvarlik g'oyalarini badiiy kamolotda ifodalaydi.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 540 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2025-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Xamsa" data-price="120000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-3" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Kecha va kunduz</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Cho'lpon</p>
+        <p class="modal-price">59 000 so'm</p>
+        <p class="modal-desc">Zebining ruhiy kechinmalari va davr ziddiyatlari chuqur psixologik tahlil bilan tasvirlangan milliy nasr durdonasi.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 288 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2023-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Kecha va kunduz" data-price="59000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-4" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Sariq devni minib</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Xudoyberdi To'xtaboyev</p>
+        <p class="modal-price">55 000 so'm</p>
+        <p class="modal-desc">Hoshimjonning sarguzashtlari va topqirligi haqidagi quvnoq hamda ibratli bolalar qissasi yosh kitobxonlar uchun sevimli asar.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 256 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2024-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Sariq devni minib" data-price="55000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-5" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Dunyoning ishlari</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> O'tkir Hoshimov</p>
+        <p class="modal-price">70 000 so'm</p>
+        <p class="modal-desc">Ona mehri, oilaviy qadriyatlar va hayotiy xotiralar samimiy hikoyalar orqali yurakka yaqin tarzda bayon etiladi.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 304 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2025-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Dunyoning ishlari" data-price="70000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-6" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Boburnoma</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Zahiriddin Muhammad Bobur</p>
+        <p class="modal-price">98 000 so'm</p>
+        <p class="modal-desc">Tarixiy voqealar, tabiat manzaralari, davlat boshqaruvi va adabiy kuzatuvlar jamlangan noyob memuar asar.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 416 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2024-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Boburnoma" data-price="98000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-7" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Temur tuzuklari</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Amir Temur</p>
+        <p class="modal-price">85 000 so'm</p>
+        <p class="modal-desc">Davlatchilik, strategiya, adolat va el-yurt farovonligi tamoyillari bayon etilgan tarixiy qo'llanma.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 240 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2023-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Temur tuzuklari" data-price="85000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="oyna-8" class="modal">
+  <div class="modal-box">
+    <div class="atlas modal-atlas"></div>
+    <a href="#kitoblar" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img src="imgs/kitob08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-info">
+        <h3>Tanlangan she'rlar</h3>
+        <p class="modal-author"><i class="fa-solid fa-pen-nib"></i> Muhammad Yusuf</p>
+        <p class="modal-price">58 000 so'm</p>
+        <p class="modal-desc">Vatan, tabiat, sadoqat va xalq ruhiyatiga bag'ishlangan eng sara she'riy to'plam.</p>
+        <div class="modal-chips">
+          <span><i class="fa-solid fa-file-lines"></i> 224 sahifa</span>
+          <span><i class="fa-solid fa-calendar"></i> 2025-yil</span>
+          <span>Til: o'zbek</span>
+        </div>
+        <button type="button" class="btn-modal-add" onclick="addBook(this)" data-name="Tanlangan she'rlar" data-price="58000">Savatga qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside id="cart" class="cart-panel">
+  <div class="atlas cart-atlas"></div>
+  <div class="cart-head">
+    <h2>Savat</h2>
+    <button type="button" class="cart-close" onclick="toggleMenu('cart')" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-total-box">
+    <span>Jami:</span>
+    <b id="cartTotal">0 so'm</b>
+  </div>
+  <p class="cart-note">Buyurtmangiz bo'yicha operator siz bilan bog'lanadi.</p>
+  <button type="button" class="cart-order-btn" onclick="orderNow()">Buyurtma berish</button>
+</aside>
+<div id="overlay" onclick="toggleMenu('cart')"></div>
+
+<footer class="site-footer">
+  <div class="atlas footer-atlas"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a href="#hero" class="logo"><i class="fa-solid fa-book-open"></i><span>Varaq</span></a>
+        <p>Varaq - milliy adabiyot, klassika va zamonaviy kitoblarni birlashtirgan onlayn kitob do'koni.</p>
+        <div class="socials">
+          <a href="#aloqa" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#aloqa" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#aloqa" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#aloqa" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigatsiya</h3>
+        <a href="#kitoblar">Kitoblar</a>
+        <a href="#nashrlar">Nashrlar</a>
+        <a href="#adiblar">Adiblar</a>
+        <a href="#jarayon">Jarayon</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Yordam</h3>
+        <a href="#afzalliklar">Afzalliklar</a>
+        <a href="#fikrlar">Fikrlar</a>
+        <a href="#aloqa">Savollar</a>
+        <a href="#aloqa">Kitob so'rovi</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Aloqa</h3>
+        <span>+998 90 123 45 67</span>
+        <span>aloqa@varaq-kitob.uz</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Namangan+shahar+Boburshoh+ko'chasi+42" target="_blank" rel="noopener">Namangan shahar, Boburshoh ko'chasi, 42-uy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Varaq</p>
+    </div>
+  </div>
+</footer>
+
+<div id="notes"></div>
+<script src="main.js"></script>
+</body>
+</html>
